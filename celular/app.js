@@ -11333,8 +11333,29 @@ async function ocupado(texto, fn) {
 }
 const SEM_NET=CELULAR?'Sem internet agora. Ligue o Wi-Fi ou os dados do celular e tente de novo.':'Sem internet agora. Se o computador não tem internet, ligue a do celular por um minuto (roteador do celular) e tente de novo.';
 
+// ── Seguir para liberar (pedido do dono, 24/12/2026) ──────────────────────────
+// Os 30 dias pedem que a pessoa siga @gadocontrol. O Instagram não conta para nenhum programa quem segue quem: aqui se
+// pede e se confia, e o @ que ela escreveu fica na planilha. Quem não usa Instagram passa pela saída de baixo.
+const PERFIL_DO_INSTAGRAM='https://www.instagram.com/gadocontrol/';
+let _segue='';   // 's' disse que segue · 'n' não usa Instagram
+function pedirParaSeguir() {
+  guardarDigitado(); const c=document.getElementById('entrada-corpo'); if(!c) return;
+  const seguir=CELULAR
+    ? `<a class="btn btn-primary w-full" id="sg-abrir" style="padding:14px;font-size:16px;justify-content:center" href="${PERFIL_DO_INSTAGRAM}" target="_blank" rel="noopener">Seguir no Instagram</a>`
+    : `<div class="flex items-center gap-16" style="flex-wrap:wrap"><div id="qr-seguir" style="background:#fff;padding:8px;border-radius:10px;line-height:0"></div><div style="flex:1;min-width:190px;font-size:14.5px;line-height:1.6">Aponte a câmera do celular para o quadrado e toque em <b>Seguir</b>.<button type="button" class="btn btn-secondary mt-10" id="sg-abrir">Abrir no navegador daqui</button></div></div>`;
+  c.innerHTML=`
+      <div style="font-family:var(--font-head);font-size:22px;font-weight:700">Falta só seguir ${CONTATO.arroba}</div>
+      <div class="text-muted text-sm mt-4 mb-16" style="line-height:1.6">É o que libera os seus 30 dias. Lá saem as novidades do programa e dicas para a lida.</div>
+      ${seguir}
+      <button type="button" class="btn ${CELULAR?'btn-secondary':'btn-primary'} w-full mt-16" id="lic-ok" style="padding:13px;font-size:15px" ${CELULAR?'disabled':''}>${ic('check',16)} Já segui. Começar meus 30 dias</button>
+      <div class="flex justify-between mt-12"><button type="button" class="btn-ghost" id="sg-volta">Voltar</button><button type="button" class="btn-ghost" id="sg-nao">Não uso Instagram</button></div>`;
+  const ok=$('lic-ok'); if(CELULAR) ok.style.opacity='.55'; else desenharQR($('qr-seguir'),PERFIL_DO_INSTAGRAM,130);
+  $('sg-abrir').addEventListener('click',()=>{ if(!CELULAR){ if(window.gadoAPI?.openInstagram) window.gadoAPI.openInstagram(); return; } setTimeout(()=>{ ok.disabled=false; ok.style.opacity=''; ok.classList.replace('btn-secondary','btn-primary'); $('sg-abrir').classList.replace('btn-primary','btn-secondary'); },600); });
+  ok.onclick=()=>{ _segue='s'; comecarTeste(); }; $('sg-nao').onclick=()=>{ _segue='n'; comecarTeste(); }; $('sg-volta').onclick=()=>showActivationScreen({aba:'teste'});
+  if(!CELULAR) setTimeout(()=>ok.focus(),60);   // no teclado, Enter de novo e segue
+}
 window.comecarTeste=async function(){
-  const v=id=>($(id)?.value||'').trim();
+  const v=id=>($(id)?$(id).value:_entrada[id]||'').trim();   // na tela de seguir, os campos já ficaram guardados
   const f={ fazenda:v('tg-fazenda'), cidade:v('tg-cidade'), uf:v('tg-uf'), contato:v('tg-contato'), animais:v('tg-animais'), controle:v('tg-controle') };
   const falta=(id,m)=>{ erroEntrada(m); $(id)?.focus(); };
   if(f.fazenda.length<2) return falta('tg-fazenda','Escreva o nome da fazenda.');
@@ -11343,7 +11364,8 @@ window.comecarTeste=async function(){
   if(f.contato.length<5) return falta('tg-contato','Escreva o seu @ do Instagram ou telefone.');
   if(f.animais===''||!(+f.animais>=0)) return falta('tg-animais','Diga quantos animais você tem. Pode ser um número aproximado.');
   if(!window.gadoAPI?.startTrial) return erroEntrada('O teste começa só no programa instalado.');
-  const r=await ocupado('Liberando seu teste…',()=>window.gadoAPI.startTrial(f));
+  if(!_segue){ erroEntrada(''); pedirParaSeguir(); Mov.passo(document.getElementById('entrada-corpo'),1); return; }
+  const r=await ocupado('Liberando seu teste…',()=>window.gadoAPI.startTrial({...f,segue:_segue}));
   if(!r) return;
   if(!r.ok) return erroEntrada(r.codigo==='SEM_INTERNET'?SEM_NET:r.codigo==='TESTE_USADO'?r.error+' Para continuar, chame @gadocontrol no Instagram e peça a sua chave. Seus dados continuam salvos.':r.error);
   guardarLicenca(r); _entrada={}; _acabouDeAtivar=true;
