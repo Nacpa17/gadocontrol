@@ -1,4 +1,10 @@
-Novo: **Ajuda dentro do programa** (botão no alto da tela ou tecla F1). Escreva a dúvida do seu jeito. O manual inteiro vai junto e funciona sem internet.
+**O que é novo na 6.7.0**
+
+- **Tarefas** e **escala de folgas**, com as duas folgas por semana.
+- **Estoque** e **trato do gado**: quanto tem, até quando dá e quanto custa.
+- **Lotes** e **Hora de Vender**: o que cada boi rende e o que ele custa por dia.
+- **Remédio com carência**, **contagem do gado** e **brinco oficial**.
+- **Venda** com frete, comissão, número da nota e lista de embarque.
 
 1. Baixe o **GadoControl.zip**.
 2. Clique nele com o botão direito, escolha **Extrair Tudo** e a pasta **Documentos**.
