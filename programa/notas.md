@@ -1,11 +1,10 @@
-**O que é novo na 6.9.0**
+**O que é novo na 7.0.0**
 
-- **Cartaz de venda:** escolha o lote, e a foto sai pronta para o WhatsApp, com peso, idade, vacina e preço.
-- **Mapa dos pastos:** a fazenda vista de cima, com o gado de cada pasto.
-- **Calculadoras:** 12 contas, do boi magro à dose do remédio.
-- **Previsão do tempo** no Painel, **contatos** da fazenda e **árvore da família**.
-- **Aluguel de pasto**, **leitura da nota fiscal** e a **ordenha** de todas as vacas de uma vez.
-- **Resumo do mês**, **metas** e **pasta para o banco**, prontos para imprimir.
+- **GadoControl no celular:** o mesmo programa agora abre no Android e no iPhone, com e sem internet. No celular, entre em **nacpa17.github.io/gadocontrol** e toque em **Usar no celular**.
+- **Abrir a minha cópia:** em um aparelho novo, a fazenda entra logo no primeiro passo.
+- **Usar no celular**, em Configurações: um quadrado para a câmera do celular ler.
+
+Para instalar no computador:
 
 1. Baixe o **GadoControl.zip**.
 2. Clique nele com o botão direito, escolha **Extrair Tudo** e a pasta **Documentos**.
