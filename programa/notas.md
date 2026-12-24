@@ -1,10 +1,10 @@
-**O que é novo na 6.7.0**
+**O que é novo na 6.8.0**
 
-- **Tarefas** e **escala de folgas**, com as duas folgas por semana.
-- **Estoque** e **trato do gado**: quanto tem, até quando dá e quanto custa.
-- **Lotes** e **Hora de Vender**: o que cada boi rende e o que ele custa por dia.
-- **Remédio com carência**, **contagem do gado** e **brinco oficial**.
-- **Venda** com frete, comissão, número da nota e lista de embarque.
+- **Ocorrências:** quem fugiu, quebrou cerca ou avançou em gente. O programa mostra quem vale vender primeiro.
+- **Touro no pasto:** anote o dia em que ele entrou, e o programa sugere o pai de cada bezerro.
+- **Inseminação em lote** e **toque** de várias vacas, com a taxa de prenhez de cada touro e de cada sêmen.
+- **Comprar gado:** cadastre 40 cabeças de uma vez, já com o preço por arroba.
+- **Avisar a Defesa:** os sinais que pedem aviso e o caminho para avisar.
 
 1. Baixe o **GadoControl.zip**.
 2. Clique nele com o botão direito, escolha **Extrair Tudo** e a pasta **Documentos**.
