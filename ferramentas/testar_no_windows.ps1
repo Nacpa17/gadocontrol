@@ -24,7 +24,7 @@ function Tecla($t) { [System.Windows.Forms.SendKeys]::SendWait($t); Start-Sleep 
 
 $j = Abrir; Ok ([bool]$j) 'o programa abre e mostra a janela'; Foto '1_entrada'
 foreach ($t in 'TESTE NO WINDOWS pode apagar', '{TAB}', 'Sao Paulo', '{TAB}', 'SP', '{TAB}', '@gadocontrol', '{TAB}', '10', '{TAB}') { Tecla $t }
-Foto '2_preenchido'; Tecla '{TAB}'; Tecla '{ENTER}'
+Foto '2_preenchido'; Tecla '{TAB}'; Tecla '{ENTER}'; Start-Sleep 2; Foto '2b_seguir'; Tecla '{ENTER}'
 $lic = Join-Path $Dados 'license.json'
 for ($i = 0; $i -lt 60 -and -not (Test-Path $lic); $i++) { Start-Sleep 1 }
 Start-Sleep 5; Foto '3_depois_do_teste'
