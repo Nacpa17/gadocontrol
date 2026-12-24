@@ -1,8 +1,11 @@
-**O que é novo na 7.0.0**
+**O que é novo na 7.1.0**
 
-- **GadoControl no celular:** o mesmo programa agora abre no Android e no iPhone, com e sem internet. No celular, entre em **nacpa17.github.io/gadocontrol** e toque em **Usar no celular**.
-- **Abrir a minha cópia:** em um aparelho novo, a fazenda entra logo no primeiro passo.
-- **Usar no celular**, em Configurações: um quadrado para a câmera do celular ler.
+- **Os aparelhos conversam sozinhos:** o peão lança no curral e aparece no computador e no seu celular. Vale nos dois sentidos, e entre dois computadores.
+- **Com e sem internet:** conectou, trocou. Na sede sem internet, o celular Android troca com o computador pelo roteador.
+- **O dinheiro não vai para o celular do peão:** ele recebe só o que é do campo.
+- **Dois mexeram na mesma coisa?** Fica a última mudança, e o programa mostra o que saiu.
+
+Para juntar: em **Configurações**, clique em **Aparelhos** e em **Juntar outro aparelho**. Depois, aponte a câmera do celular para o quadrado.
 
 Para instalar no computador:
 
