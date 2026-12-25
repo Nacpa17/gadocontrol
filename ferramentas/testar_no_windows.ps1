@@ -33,7 +33,7 @@ if (Test-Path $lic) {
   $texto = (Get-Content $lic -Raw | ConvertFrom-Json).licenca.Split('.')[1].Replace('-', '+').Replace('_', '/'); while ($texto.Length % 4) { $texto += '=' }
   $d = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($texto)) | ConvertFrom-Json
   Ok ($d.t -eq 'T' -and $d.l -eq 300) "teste grátis, até $($d.l) animais"
-  $dias = ([datetime]$d.a - (Get-Date).ToUniversalTime().AddHours(-3).Date).Days; Ok ($dias -ge 29 -and $dias -le 30) "faltam $dias dias"
+  $dias = ([datetime]$d.a - (Get-Date).ToUniversalTime().AddHours(-3).Date).Days; Ok ($dias -ge 1 -and $dias -le 30) "faltam $dias dias"   # as máquinas do robô são gêmeas: o servidor reconhece o teste que uma delas já começou
 }
 Fechar
 $antes = (Get-Item $lic -ErrorAction SilentlyContinue).Length
