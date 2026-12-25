@@ -1,5 +1,6 @@
-# Monta o ZIP do GadoControl com o motor oficial do Electron, abre o programa num Windows de verdade
-# e, se tudo passar, publica o arquivo em Releases. Roda quando programa/versao.txt muda.
+# Monta o GadoControl com o motor oficial do Electron: o instalador (um arquivo, dois cliques) e a pasta para pendrive.
+# Abre os dois num Windows de verdade, instala por cima, desinstala, faz o programa se atualizar sozinho e, se tudo passar,
+# publica em Releases. Roda quando programa/versao.txt muda.
 name: Montar, testar e publicar
 on:
   workflow_dispatch:
@@ -38,15 +39,25 @@ jobs:
       - run: zip -q -r -X -9 GadoControl.zip GadoControl && ls -la GadoControl.zip && sha256sum GadoControl.zip
       - uses: actions/upload-artifact@v4
         with: { name: pacote, path: GadoControl.zip, compression-level: 0, retention-days: 3 }
+      - name: Fazer o instalador
+        run: |
+          sudo apt-get install -y -q nsis > /dev/null
+          V=$(cat programa/versao.txt); node -e "const c=require('crypto'),f=require('fs'),j=JSON.parse(f.readFileSync('programa/versao.json')),b=f.readFileSync('programa/app.asar');if(j.versao!=='$V'||j.tam!==b.length||j.sha512!==c.createHash('sha512').update(b).digest('hex')||j.electron!=='$ELECTRON')throw new Error('versao.json não confere')"
+          makensis -V2 -DVERSAO=$V "-DPASTA=$PWD/GadoControl" "-DICONE=$PWD/programa/icone.ico" "-DSAIDA=$PWD/Instalar GadoControl.exe" ferramentas/instalador.nsi
+          zip -q -0 -X Instalar_GadoControl.zip "Instalar GadoControl.exe" && ls -la *.zip && sha256sum Instalar_GadoControl.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: instalador, path: Instalar_GadoControl.zip, compression-level: 0, retention-days: 3 }
 
   testar:
     needs: montar
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: pacote }
+      - uses: actions/download-artifact@v4
+        with: { name: instalador }
       - name: Extrair em Documentos, como o cliente
         shell: pwsh
         run: |
@@ -64,23 +75,34 @@ jobs:
           $a = Join-Path ([Environment]::GetFolderPath('Desktop')) 'GadoControl.lnk'
           if (-not (Test-Path $a)) { throw 'o atalho não apareceu na Área de Trabalho' }
           Write-Host 'atalho para:' (New-Object -ComObject WScript.Shell).CreateShortcut($a).TargetPath
+      - name: O instalador, do jeito que o cliente usa
+        shell: pwsh
+        run: |
+          Expand-Archive Instalar_GadoControl.zip -DestinationPath (Join-Path $env:USERPROFILE 'Downloads')
+          ./ferramentas/testar_instalador.ps1 -Instalador (Join-Path $env:USERPROFILE 'Downloads\Instalar GadoControl.exe') -Portatil (Join-Path $env:USERPROFILE 'Documents\GadoControl') -Conferir programa/conferir.sha256 -Fotos fotos
+      - name: O programa se atualiza sozinho
+        shell: pwsh
+        run: node ferramentas/troca_no_windows.js programa/app.asar (Join-Path $env:USERPROFILE 'Documents\GadoControl') fotos
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: fotos, path: fotos, retention-days: 7 }
 
   publicar:
     needs: testar
+    if: github.ref == 'refs/heads/main'   # numa branch de ensaio, só monta e testa
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: pacote }
+      - uses: actions/download-artifact@v4
+        with: { name: instalador }
       - name: Publicar em Releases
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           V=$(cat programa/versao.txt)
-          if gh release view "v$V" >/dev/null 2>&1; then gh release upload "v$V" GadoControl.zip --clobber
-          else gh release create "v$V" GadoControl.zip --target main --title "GadoControl $V" --notes-file programa/notas.md --latest; fi
+          if gh release view "v$V" >/dev/null 2>&1; then gh release upload "v$V" Instalar_GadoControl.zip GadoControl.zip --clobber
+          else gh release create "v$V" Instalar_GadoControl.zip GadoControl.zip --target main --title "GadoControl $V" --notes-file programa/notas.md --latest; fi
 
   fotos:
     needs: testar
