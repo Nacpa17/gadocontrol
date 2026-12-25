@@ -1,4 +1,10 @@
-**O que é novo na 7.3.0**
+**O que é novo na 7.3.1**
+
+- **Peso e foto no cadastro:** os dois ficam à vista quando você põe o gado em sequência. Só se quiser: o número e o sexo já bastam.
+- **Ficha completa:** quer pôr mãe, pai e observações de cada animal? Salvou uma, já abre a do próximo.
+- **Celular mais rápido:** com muitas fotos, salvar é na hora.
+
+**O que é novo na 7.3**
 
 - **Instalar ficou fácil:** um arquivo só. Dois cliques, e o programa já abre, com o atalho na Área de Trabalho.
 - **O programa se atualiza sozinho:** da 7.3 em diante, ele baixa a versão nova e troca. Tem também o botão **Atualizar agora**. Os dados continuam, e ele faz uma cópia antes.
