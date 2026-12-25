@@ -1,4 +1,18 @@
-**O que é novo na 7.3.0**
+**O que é novo na 7.3.1**
+
+- **Peso e foto no cadastro:** os dois ficam à vista quando você põe o gado em sequência. Só se quiser: o número e o sexo já bastam.
+- **Ficha completa:** quer pôr mãe, pai e observações de cada animal? Salvou uma, já abre a do próximo.
+- **Nada se perde no caminho:** mudou de passo ou voltou uma pergunta? O que você escreveu continua lá.
+- **Milhar com ponto:** escreveu 1.500, vale mil e quinhentos.
+- **Contas no Painel:** ele avisa da atrasada, da que vence hoje e das que vencem em até 3 dias.
+- **Livro Caixa de outros anos:** escolha o ano, veja, imprima ou exporte.
+- **Desfazer uma venda:** os animais voltam para o rebanho, e o valor sai do Financeiro.
+- **Quem já pariu:** marque de uma vez as fêmeas que já deram cria.
+- **Quanto gado cabe no pasto:** pode ser em cabeças.
+- **Celular mais rápido:** com muitas fotos, salvar é na hora.
+- **30 acertos** em telas, contas e textos, achados numa conferência do programa inteiro.
+
+**O que é novo na 7.3**
 
 - **Instalar ficou fácil:** um arquivo só. Dois cliques, e o programa já abre, com o atalho na Área de Trabalho.
 - **O programa se atualiza sozinho:** da 7.3 em diante, ele baixa a versão nova e troca. Tem também o botão **Atualizar agora**. Os dados continuam, e ele faz uma cópia antes.
