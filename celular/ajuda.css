@@ -67,3 +67,4 @@ body:has(.entrada) .ajuda-canto { display:flex; } .com-ajuda .ajuda-canto { disp
 @media (min-width:1272px) and (max-width:1452px) { .com-ajuda :is(.grid-3,.grid-4) { grid-template-columns:1fr 1fr; } .com-ajuda .campo-grade { grid-template-columns:1fr 1fr; } }
 @media (max-width:900px) { #btn-ajuda span { display:none; } #btn-ajuda { padding:0 8px; } }
 @media print { .ajuda, .ajuda-canto { display:none !important; } .com-ajuda #root { padding-right:0; } }
+.aj-falta { animation:ajFalta .9s; } @keyframes ajFalta { 0%,60% { box-shadow:0 0 0 3px var(--warn); } }
