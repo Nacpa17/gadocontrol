@@ -53,6 +53,8 @@
 .cm-opcao b{font-size:16px}
 .cm-opcao small{color:var(--muted);font-size:13.5px;line-height:1.45}
 .cm-opcao.forte{background:var(--accent);border-color:var(--accent);color:#fff}
+html:not([data-theme="light"]) .cm-opcao.forte{background:#24744a;border-color:#24744a}
+html:not([data-theme="light"]) .cm-passo.agora i,html:not([data-theme="light"]) .cm-festa,html:not([data-theme="light"]) .tf-x.marcada{background:#2b8456;border-color:#2b8456}
 .cm-opcao.forte small{color:#ffffffd9}
 .cm-opcao.forte svg{color:#fff}
 .cm-entrada h1{font-family:var(--font-head);font-size:30px;line-height:1.1;text-align:center;margin:10px 0 0}

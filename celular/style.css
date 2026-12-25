@@ -788,3 +788,4 @@ html:not([data-theme="light"]) [style^="color:#7a6348"],html:not([data-theme="li
 html:not([data-theme="light"]) [style^="color:#8e5c9e"],html:not([data-theme="light"]) [style*=";color:#8e5c9e"],html:not([data-theme="light"]) [style*="; color:#8e5c9e"]{color:#b48ac6!important}
 .flex-wrap { flex-wrap:wrap; }
 .risco { width:1px; height:22px; background:var(--border); }
+.linha-vencida { background:#3d151533; } html[data-theme="light"] .linha-vencida { background:#e0525212; }
