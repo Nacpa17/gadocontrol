@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pacote da loja da Microsoft. Os três primeiros dados são os que a loja deu ao GadoControl (Partner Center > Identidade do produto): não mude. -->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap rescap">
+  <Identity Name="GadoControl.GadoControl" Publisher="CN=3DEF9286-3408-466C-A513-5E57D09B4BCE" Version="@VERSAO@.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>GadoControl</DisplayName>
+    <PublisherDisplayName>GadoControl</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="pt-BR" />
+  </Resources>
+  <Applications>
+    <Application Id="GadoControl" Executable="GadoControl.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="GadoControl" Description="Gestão de gado: peso, vacina, parto, pasto e dinheiro da fazenda." BackgroundColor="#143D2B" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square310x310Logo="Assets\Square310x310Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="GadoControl" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>
