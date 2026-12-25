@@ -64,11 +64,14 @@ Write-Host '- outra pessoa do computador, sem senha de administrador, com espaç
 $nome = 'José da Silva'; $senha = ConvertTo-SecureString ('Ga1!' + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
 New-LocalUser -Name $nome -Password $senha -AccountNeverExpires -PasswordNeverExpires | Out-Null; Add-LocalGroupMember -SID 'S-1-5-32-545' -Member $nome; $cred = New-Object pscredential("$env:COMPUTERNAME\$nome", $senha); $sid = (Get-LocalUser $nome).SID.Value
 $publica = 'C:\Users\Public\Downloads'; Copy-Item $exe $publica -Force; Unblock-File (Join-Path $publica 'Instalar GadoControl.exe')
-$p = Start-Process (Join-Path $publica 'Instalar GadoControl.exe') -ArgumentList '/S' -Credential $cred -LoadUserProfile -WorkingDirectory $publica -PassThru; $p.WaitForExit()
-$perfil = (Get-CimInstance Win32_UserProfile | Where-Object SID -eq $sid).LocalPath; $dele = Join-Path $perfil 'AppData\Local\Programs\GadoControl'; Diz "pasta dele: $dele"
+$p = Start-Process cmd.exe -ArgumentList '/c exit' -Credential $cred -LoadUserProfile -WorkingDirectory $publica -PassThru; $p.WaitForExit()   # a primeira entrada dele: o Windows cria as pastas da conta
+$perfil = (Get-CimInstance Win32_UserProfile | Where-Object SID -eq $sid).LocalPath; $local = Join-Path $perfil 'AppData\Local'; $dele = Join-Path $local 'Programs\GadoControl'; New-Item -ItemType Directory -Force (Join-Path $local 'Temp') -ErrorAction SilentlyContinue | Out-Null
+# quem entra pela tela do Windows já recebe estas pastas; aqui, o processo nasceria com as do robô
+$casaDele = @{ USERNAME = $nome; USERPROFILE = $perfil; HOMEPATH = $perfil.Substring(2); LOCALAPPDATA = $local; APPDATA = (Join-Path $perfil 'AppData\Roaming'); TEMP = (Join-Path $local 'Temp'); TMP = (Join-Path $local 'Temp') }
+$p = Start-Process (Join-Path $publica 'Instalar GadoControl.exe') -ArgumentList '/S' -Credential $cred -LoadUserProfile -WorkingDirectory $publica -Environment $casaDele -PassThru; $p.WaitForExit(); Diz "pasta dele: $dele; saída do instalador: $($p.ExitCode)"
 Ok (Espera { Test-Path (Join-Path $dele 'Desinstalar.exe') } 90) 'instala sem pedir senha de administrador'; Start-Sleep 3; Ok (Inteiro $dele) 'com todos os arquivos'
 $at = Join-Path $perfil 'Desktop\GadoControl.lnk'; Ok ((Test-Path $at) -and (Atalho $at) -eq (Join-Path $dele 'GadoControl.exe')) 'com o atalho na Área de Trabalho dele'
 Ok (-not (Test-Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\GadoControl")) 'sem mexer no Windows das outras pessoas'
-Start-Process (Join-Path $dele 'GadoControl.exe') -Credential $cred -LoadUserProfile -WorkingDirectory $dele; Ok (Espera { Aberto $dele } 90) 'e o programa abre para ele'; Start-Sleep 10; Foto '3_aberto_pelo_jose'
+if (Test-Path (Join-Path $dele 'GadoControl.exe')) { Start-Process (Join-Path $dele 'GadoControl.exe') -Credential $cred -LoadUserProfile -WorkingDirectory $dele -Environment $casaDele }; Ok (Espera { Aberto $dele } 90) 'e o programa abre para ele'; Start-Sleep 10; Foto '3_aberto_pelo_jose'
 Ok (Test-Path (Join-Path $perfil 'AppData\Roaming\gadocontrol')) 'os dados ficam na conta dele'; Parar
 Write-Host "$($script:certos) certos, $($script:errados) errados"; if ($script:errados) { exit 1 }
