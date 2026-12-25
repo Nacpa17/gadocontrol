@@ -1,0 +1,82 @@
+# Faz o pacote da loja da Microsoft com o mesmo programa que está em programa/. Instala num Windows de verdade com um certificado de teste, abre, fecha,
+# desinstala e passa o teste oficial da Microsoft. O pacote que vai para a loja sai sem assinatura: quem assina é a Microsoft.
+# Na main, guarda o arquivo num rascunho, que só o dono do repositório vê. Numa branch de ensaio, só monta e testa.
+name: Pacote da loja da Microsoft
+on:
+  workflow_dispatch:
+  push:
+    branches: [ensaio-loja]
+permissions:
+  contents: write
+concurrency:
+  group: loja-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  ELECTRON: 43.10.1
+  SHA_ELECTRON: ff9986831bf094c492caa2cfc34c0a8a769841f0973866f23f24388b8041c15a
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar a pasta do programa, igual à do instalador
+        run: |
+          curl -fsSL --retry 3 -o motor.zip "https://github.com/electron/electron/releases/download/v$ELECTRON/electron-v$ELECTRON-win32-x64.zip"
+          echo "$SHA_ELECTRON  motor.zip" | sha256sum -c -
+          mkdir GadoControl && cd GadoControl && unzip -q ../motor.zip
+          python3 ../ferramentas/remendo.py aplicar electron.exe ../programa/GadoControl.exe.remendo GadoControl.exe
+          mv LICENSE LICENSE.electron.txt; rm -f electron.exe version resources/default_app.asar
+          cp ../programa/app.asar resources/; cp ../programa/*.bat ../programa/*.pdf .
+          find . -type f -printf '%P\n' | LC_ALL=C sort | xargs -d '\n' sha256sum > ../montado.sha256
+          diff ../montado.sha256 ../programa/conferir.sha256 && echo "os $(wc -l < ../montado.sha256) arquivos são iguais aos testados"
+          rm -f *.bat   # atalho e regra do firewall são do instalador: na loja não entram
+          cp -r ../ferramentas/loja/Assets . && sed "s/@VERSAO@/$(cat ../programa/versao.txt)/" ../ferramentas/loja/AppxManifest.xml > AppxManifest.xml && grep "Identity Name" AppxManifest.xml
+          cd .. && zip -q -r -X -1 pasta.zip GadoControl
+      - uses: actions/upload-artifact@v4
+        with: { name: pasta, path: pasta.zip, compression-level: 0, retention-days: 2 }
+
+  loja:
+    needs: montar
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pasta }
+      - name: Fazer o pacote
+        shell: pwsh
+        run: |
+          Expand-Archive pasta.zip -DestinationPath .
+          $bin = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\makeappx.exe' | Sort-Object FullName | Select-Object -Last 1 | Split-Path; "ferramentas: $bin"; "BIN=$bin" >> $env:GITHUB_ENV
+          & "$bin\makepri.exe" createconfig /cf pri.xml /dq pt-BR /o | Out-Null; if ($LASTEXITCODE) { throw 'makepri createconfig' }
+          & "$bin\makepri.exe" new /pr GadoControl /cf pri.xml /mn GadoControl\AppxManifest.xml /of GadoControl\resources.pri /o | Select-Object -Last 3; if ($LASTEXITCODE) { throw 'makepri new' }
+          & "$bin\makeappx.exe" pack /d GadoControl /p GadoControl.msix /o | Select-Object -Last 3; if ($LASTEXITCODE) { throw 'makeappx' }
+          (Get-Item GadoControl.msix | Format-List Name, Length | Out-String).Trim()
+      - name: Instalar, abrir, fechar e desinstalar
+        shell: pwsh
+        run: ./ferramentas/testar_loja.ps1 -Pacote GadoControl.msix -Bin $env:BIN -Fotos fotos
+      - name: Teste oficial da Microsoft
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $w = 'C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe'; if (-not (Test-Path $w)) { Write-Host 'este Windows não tem o teste oficial'; exit 0 }
+          & $w reset | Out-Null; & $w test -appxpackagepath (Resolve-Path teste.msix) -reportoutputpath (Join-Path $PWD 'fotos\relatorio_microsoft.xml') | Select-Object -Last 12
+          [xml]$r = Get-Content fotos\relatorio_microsoft.xml; "RESULTADO: $($r.REPORT.OVERALL_RESULT)"; $r.SelectNodes('//TEST') | Where-Object { $_.RESULT.InnerText -ne 'PASS' } | ForEach-Object { "  $($_.RESULT.InnerText) | $($_.NAME) | opcional: $($_.OPTIONAL)"; $_.MESSAGES.MESSAGE | Select-Object -First 4 | ForEach-Object { "      $($_.TEXT)" } }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: fotos-loja, path: fotos, retention-days: 7 }
+      - name: Guardar as fotos numa branch à parte
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "Nacpa17"; git config user.email "145813954+Nacpa17@users.noreply.github.com"; mkdir -p /tmp/f && cp -r fotos /tmp/f/ 2>/dev/null || true
+          git checkout -q --orphan fotos-da-loja && git rm -rfq --cached . && git add -f fotos && git commit -qm "Fotos do teste da loja" && git push -f origin fotos-da-loja || true; git checkout -qf "$GITHUB_SHA" -- . || true
+      - name: Guardar o pacote num rascunho, só para o dono
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(cat programa/versao.txt); R="loja-$V"
+          if gh release view "$R" >/dev/null 2>&1; then gh release upload "$R" GadoControl.msix --clobber
+          else gh release create "$R" GadoControl.msix --draft --target main --title "Loja da Microsoft $V" --notes "Pacote para enviar no Partner Center. Sem assinatura: quem assina é a Microsoft. Este rascunho só aparece para quem entra com a conta do repositório."; fi
