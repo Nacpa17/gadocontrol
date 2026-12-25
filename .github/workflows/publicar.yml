@@ -1,6 +1,7 @@
 # Monta o GadoControl com o motor oficial do Electron: o instalador (um arquivo, dois cliques) e a pasta para pendrive.
-# Abre os dois num Windows de verdade, instala por cima, desinstala, faz o programa se atualizar sozinho e, se tudo passar,
-# publica em Releases. Roda quando programa/versao.txt muda.
+# Abre os dois num Windows de verdade, instala por cima, desinstala, faz o programa se atualizar sozinho e instala nas situações
+# que mais dão problema, em três Windows. Se tudo passar, publica o instalador em Releases. A pasta para pendrive fica guardada
+# em rascunho, que só o dono do repositório vê. Roda quando programa/versao.txt muda.
 name: Montar, testar e publicar
 on:
   workflow_dispatch:
@@ -87,8 +88,24 @@ jobs:
         if: always()
         with: { name: fotos, path: fotos, retention-days: 7 }
 
+  instalar:
+    needs: montar
+    strategy: { fail-fast: false, matrix: { windows: [windows-2022, windows-2025, windows-11-arm] } }
+    runs-on: ${{ matrix.windows }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: instalador }
+      - name: Instalar como cada tipo de cliente
+        shell: pwsh
+        run: ./ferramentas/testar_instalacoes.ps1 -Zip Instalar_GadoControl.zip -Conferir programa/conferir.sha256 -Fotos fotos/${{ matrix.windows }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'fotos-${{ matrix.windows }}', path: fotos, retention-days: 7 }
+
   publicar:
-    needs: testar
+    needs: [testar, instalar]
     if: github.ref == 'refs/heads/main'   # numa branch de ensaio, só monta e testa
     runs-on: ubuntu-latest
     steps:
@@ -101,17 +118,21 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           V=$(cat programa/versao.txt)
+          mv GadoControl.zip Pasta_do_GadoControl.zip; cp Instalar_GadoControl.zip GadoControl.zip   # quem tem o link antigo (GadoControl.zip) recebe o instalador
           if gh release view "v$V" >/dev/null 2>&1; then gh release upload "v$V" Instalar_GadoControl.zip GadoControl.zip --clobber
           else gh release create "v$V" Instalar_GadoControl.zip GadoControl.zip --target main --title "GadoControl $V" --notes-file programa/notas.md --latest; fi
+          # a pasta que abre sem instalar: rascunho, só para o dono mandar a quem não conseguir instalar
+          R="reserva-$V"; if gh release view "$R" >/dev/null 2>&1; then gh release upload "$R" Pasta_do_GadoControl.zip --clobber
+          else gh release create "$R" Pasta_do_GadoControl.zip --draft --target main --title "Reserva $V: abre sem instalar" --notes "Só para mandar a quem não conseguir instalar. Extraia a pasta e abra o GadoControl. Este rascunho só aparece para quem entra como dono do repositório."; fi
 
   fotos:
-    needs: testar
+    needs: [testar, instalar]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: fotos, path: fotos }
+        with: { pattern: 'fotos*', path: fotos, merge-multiple: true }
       - name: Guardar as fotos do teste numa branch à parte
         run: |
           git config user.name "Nacpa17"; git config user.email "145813954+Nacpa17@users.noreply.github.com"
