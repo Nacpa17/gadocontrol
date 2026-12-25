@@ -137,8 +137,16 @@ SectionEnd
 Function .onInstSuccess
   ${IfNot} ${Silent}
     SetOutPath "$INSTDIR"
+    ClearErrors
     Exec '"$INSTDIR\GadoControl.exe"'
+    ${If} ${Errors}   ; instalou, mas alguma proteção não deixou abrir: a pessoa precisa saber o que fazer
+      MessageBox MB_OK|MB_ICONEXCLAMATION "O programa foi instalado, mas o Windows não deixou abrir.$\n$\nTente pelo atalho GadoControl, na Área de Trabalho. Se não abrir, chame @gadocontrol no Instagram: a gente resolve com você."
+    ${EndIf}
   ${EndIf}
+FunctionEnd
+
+Function .onInstFailed
+  MessageBox MB_OK|MB_ICONEXCLAMATION "Não deu para instalar neste computador.$\n$\nFeche outros programas e tente de novo. Se continuar, chame @gadocontrol no Instagram: a gente resolve com você." /SD IDOK
 FunctionEnd
 
 Section "Uninstall"
