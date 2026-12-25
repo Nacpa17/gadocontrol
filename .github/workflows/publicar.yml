@@ -32,7 +32,7 @@ jobs:
           mv LICENSE LICENSE.electron.txt
           rm -f electron.exe version resources/default_app.asar
           cp ../programa/app.asar resources/
-          cp ../programa/*.bat ../programa/COMECE_AQUI.pdf .
+          cp ../programa/*.bat ../programa/*.pdf .
           find . -type f -printf '%P\n' | LC_ALL=C sort | xargs -d '\n' sha256sum > ../montado.sha256
           diff ../montado.sha256 ../programa/conferir.sha256 && echo "os $(wc -l < ../montado.sha256) arquivos são iguais aos testados antes de publicar"
       - run: zip -q -r -X -9 GadoControl.zip GadoControl && ls -la GadoControl.zip && sha256sum GadoControl.zip
@@ -60,7 +60,7 @@ jobs:
         if: always()
         shell: pwsh
         run: |
-          "`r`n" | cmd /c (Join-Path $env:USERPROFILE 'Documents\GadoControl\CRIAR_ATALHO.bat')
+          "`r`n" | cmd /c (Join-Path $env:USERPROFILE 'Documents\GadoControl\CRIAR_ATALHO.bat') teste   # cria o atalho sem abrir o programa
           $a = Join-Path ([Environment]::GetFolderPath('Desktop')) 'GadoControl.lnk'
           if (-not (Test-Path $a)) { throw 'o atalho não apareceu na Área de Trabalho' }
           Write-Host 'atalho para:' (New-Object -ComObject WScript.Shell).CreateShortcut($a).TargetPath
