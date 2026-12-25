@@ -82,3 +82,4 @@
 .cel .plano.indicado { order:-1; } .cel .janela-planos.com-tamanho { padding:18px 16px 20px; } .cel .tamanhos-l { display:grid; grid-template-columns:repeat(3,1fr); } .cel .tamanhos-l button { min-height:46px; padding:8px 6px; font-size:15px; } .cel .tamanhos-l button:last-child { grid-column:1/-1; }
 .cel .porteira .ola { max-width:206px; font-size:14px; line-height:1.35; } .cel .porteira.baixa .ola { max-width:none; } .cel .porteira.baixa h1 { font-size:24px; }
 .cel .risco { display:none; }
+.cel-tecla { width:19px; height:19px; margin:0 1px; vertical-align:-4px; fill:currentColor; } .cel-pronto { display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:12px; background:var(--accent-dim); color:var(--accent); } .cel-pronto small { display:block; margin-top:2px; font-size:14px; line-height:1.45; color:var(--text); }
