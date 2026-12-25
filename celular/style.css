@@ -514,8 +514,9 @@ tbody tr:last-child { border-bottom: none; }
   position: fixed; inset: 0;
   background: rgba(0,0,0,0.75);
   display: flex; align-items: center; justify-content: center;
-  z-index: 2000;
+  z-index: 9600;   
 }
+body:has(#flow-overlay) .modal-overlay { z-index: 9050; }   
 .confirm-box {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -786,3 +787,4 @@ html[data-theme="light"] [style*="#19241f)"] .btn-primary,html[data-theme="light
 html:not([data-theme="light"]) [style^="color:#7a6348"],html:not([data-theme="light"]) [style*=";color:#7a6348"],html:not([data-theme="light"]) [style*="; color:#7a6348"]{color:#a99172!important}
 html:not([data-theme="light"]) [style^="color:#8e5c9e"],html:not([data-theme="light"]) [style*=";color:#8e5c9e"],html:not([data-theme="light"]) [style*="; color:#8e5c9e"]{color:#b48ac6!important}
 .flex-wrap { flex-wrap:wrap; }
+.risco { width:1px; height:22px; background:var(--border); }
