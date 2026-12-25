@@ -7,6 +7,8 @@
 - **O rebanho inteiro no cadastro:** com números em sequência ou soltos, como 12, 47, 103, 210 a 230.
 - **Para que serve cada campo:** uma linha embaixo dele explica, até por que o programa pede o CPF.
 - **Preço na hora:** escreva quantos animais você tem. Entraram os tamanhos de 1.000 e 2.000 cabeças, e acima de 3.000 é sob medida.
+- **Senha do Escritório:** criada na primeira vez que abre. No celular, são 6 números, ou o rosto e a digital. O Modo Campo abre sem senha.
+- **Retrato da região:** quem quiser participa e vê a sua fazenda ao lado da média da região. Só vão totais.
 - **Aviso de versão antiga:** se o computador ficou para trás, o celular avisa e mostra como atualizar.
 
 Para instalar no computador:
@@ -16,7 +18,5 @@ Para instalar no computador:
 3. Escreva o nome da fazenda e clique em **Começar meus 30 dias**.
 
 Já usa o GadoControl? Faça os mesmos passos. Ele troca a versão, e os dados continuam.
-
-O **GadoControl.zip** é a pasta do programa, para levar no pendrive sem instalar.
 
 No celular não precisa fazer nada: ele atualiza sozinho.
