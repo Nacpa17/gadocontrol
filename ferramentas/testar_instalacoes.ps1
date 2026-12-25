@@ -34,9 +34,17 @@ if (-not $mp) { Diz 'este Windows de teste não tem o Defender' } else {
 
 Write-Host '- a tela azul do Windows (arquivo da internet, sem assinatura)'
 try { Set-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer' SmartScreenEnabled 'Warn' -ErrorAction Stop } catch { Diz 'não deu para ligar o aviso neste Windows' }
-$antes = Get-Date; try { Start-Process $exe } catch { Diz "o Windows recusou: $($_.Exception.Message)" }
-$abriu = Espera { Aberto $Casa } 45; Foto '1_tela_azul_ou_programa'; Diz $(if ($abriu) { "não apareceu a tela azul: instalou e abriu em $([math]::Round(((Get-Date) - $antes).TotalSeconds)) segundos" } else { 'ficou esperando a pessoa: veja a foto 1' })
-Get-Process | Where-Object { $_.ProcessName -match 'smartscreen|Instalar GadoControl' } | Stop-Process -Force -ErrorAction SilentlyContinue; Parar
+# dois cliques de verdade: quem abre é o Explorador. E a pessoa responde à tela azul, se ela aparecer
+function Botao($nomes) {   # aperta um botão da tela azul pelo nome dele, em português ou inglês
+  try { Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes; $raiz = [System.Windows.Automation.AutomationElement]::RootElement
+    foreach ($n in $nomes) { $c = New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::NameProperty), $n
+      foreach ($e in $raiz.FindAll([System.Windows.Automation.TreeScope]::Descendants, $c)) { try { $e.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); return $true } catch { try { $r = $e.Current.BoundingRectangle; [System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point ([int]($r.X + $r.Width / 2)), ([int]($r.Y + $r.Height / 2)); Add-Type -MemberDefinition '[DllImport("user32.dll")] public static extern void mouse_event(int f, int x, int y, int d, int i);' -Name Rato -Namespace W -ErrorAction SilentlyContinue; [W.Rato]::mouse_event(2, 0, 0, 0, 0); [W.Rato]::mouse_event(4, 0, 0, 0, 0); return $true } catch {} } } } } catch { Diz "não deu para procurar o botão: $($_.Exception.Message)" }
+  return $false
+}
+$antes = Get-Date; Start-Process explorer.exe -ArgumentList "`"$exe`""; $abriu = Espera { Aberto $Casa } 25; Foto '1_dois_cliques'
+if ($abriu) { Diz "não apareceu a tela azul: instalou e abriu em $([math]::Round(((Get-Date) - $antes).TotalSeconds)) segundos" } else {
+  Diz "tela azul: $([bool](Get-Process smartscreen -ErrorAction SilentlyContinue))"; Diz "Mais informações: $(Botao @('More info', 'Mais informações'))"; Start-Sleep 3; Foto '1b_mais_informacoes'; Diz "Executar assim mesmo: $(Botao @('Run anyway', 'Executar assim mesmo'))"; $abriu = Espera { Aberto $Casa } 60; Foto '1c_depois'; Diz "instalou e abriu depois disso: $abriu" }
+Parar; Get-Process | Where-Object { $_.ProcessName -match 'smartscreen|Instalar GadoControl' } | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep 2
 Unblock-File $exe   # é o que o "Executar assim mesmo" faz
 
 Write-Host '- dois cliques sem extrair o ZIP, e a Área de Trabalho dentro do OneDrive'
