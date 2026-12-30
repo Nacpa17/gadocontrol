@@ -125,7 +125,7 @@ html[data-theme="light"] .toast { background:#fff; box-shadow:0 12px 40px rgba(2
 .especie b { font-family:var(--font-head); font-feature-settings:'tnum'; font-size:27px; font-weight:700; line-height:1.15; } .especie small { font-size:12.5px; color:var(--muted); } .especie.vazia b, .especie.vazia svg { opacity:.42; }
 @media (max-width:1330px) { .atalhos { grid-template-columns:repeat(3,1fr); } }
 @media (max-width:1200px) { .porteira { margin:-18px -18px 18px; } .especies { grid-template-columns:repeat(4,1fr); } .especie:nth-child(5) { border-left:0; } .especie:nth-child(n+5) { border-top:1px solid var(--border); } }
-@media (max-width:760px) { .porteira-texto { max-width:none; } .porteira h1 { font-size:26px; } .atalhos { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:760px) { .porteira-texto { max-width:none; } .porteira h1 { font-size:26px; } .atalhos { grid-template-columns:repeat(2,1fr); } .atalho { padding:13px 11px; gap:9px; font-size:14px; } }
 .paisagem { position:absolute; inset:0; overflow:hidden; background:linear-gradient(var(--ceu1),var(--ceu2) 78%); --luz:1; }
 .paisagem > * { position:absolute; }
 .paisagem .chao { inset:0; width:100%; height:100%; }
