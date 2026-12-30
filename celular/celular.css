@@ -1,6 +1,7 @@
 
 .cel { -webkit-text-size-adjust:100%; text-size-adjust:100%; } .cel, .cel body { overscroll-behavior:none; -webkit-tap-highlight-color:transparent; } .cel body { touch-action:manipulation; }
-.cel #root { height:100vh; height:100dvh; }
+.cel #root { height:100vh; height:100dvh; background:var(--bg); }
+.cel:has(#cel-barra), .cel:has(#cel-barra) body { background:var(--surface); }   
 @media (hover:none) { .cel ::-webkit-scrollbar { width:0; height:0; } }   
 .cel::before { content:''; position:fixed; z-index:100000; top:0; left:0; right:0; height:env(safe-area-inset-top); background:#143d2b; pointer-events:none; }   
 .cel-abrindo { margin:auto; color:#8ea79a; font:500 16px system-ui,sans-serif; }
@@ -40,6 +41,7 @@
   .cel .modal-title { font-size:21px; line-height:1.2; margin-bottom:16px; align-items:flex-start; gap:10px; } .cel .modal-close, .cel .modal-ajuda { width:40px; height:40px; flex:none; }
   .cel .modal-footer { position:sticky; bottom:0; z-index:5; margin:18px -16px 0; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:var(--surface); border-top:1px solid var(--border); } .cel .modal-footer .btn, .cel .modal-footer button { flex:1 1 0; min-height:50px; font-size:16px; justify-content:center; } .cel .modal-box:not(:has(.modal-footer)) { padding-bottom:calc(22px + env(safe-area-inset-bottom)); }
   .cel .confirm-overlay { padding:16px; align-items:flex-end; padding-bottom:calc(16px + env(safe-area-inset-bottom)); } .cel .confirm-box { max-width:none; padding:24px 18px 18px; font-size:15.5px; line-height:1.5; max-height:calc(100dvh - 40px); overflow-y:auto; } .cel .confirm-box .btn { min-height:50px; font-size:16px; flex:1 1 0; justify-content:center; }
+  .cel.faixa #cel-barra { padding-bottom:0; }
   .cel.teclado #cel-barra { display:none; } .cel.teclado #root { position:relative; top:var(--alto); height:var(--visivel); }
   .cel.teclado #root:has(.mj-brete) #topbar, .cel.teclado .mj-topo { display:none; } .cel.teclado[data-tela="animals"] #topbar > :not(#topbar-actions), .cel.teclado[data-tela="animals"] #topbar-actions > :not(.search-wrap), .cel.teclado[data-tela="animals"] #content > .cel-filtros, .cel.teclado[data-tela="animals"] #content > .so-sem-teclado { display:none; }
   .cel.teclado .modal-overlay, .cel.teclado #flow-overlay, .cel.teclado .ajuda { top:var(--alto) !important; bottom:auto !important; height:var(--visivel) !important; } .cel.teclado .modal-box, .cel.teclado .modal-box.largo { max-height:calc(var(--visivel) - 8px); } .cel.teclado .modal-footer { padding-top:8px; padding-bottom:8px; margin-top:10px; }

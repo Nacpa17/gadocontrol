@@ -64,3 +64,8 @@ button.p47-l:hover .p47-l-t b { color:var(--accent); }
 .pr-d.aqui { outline:2px solid var(--accent); outline-offset:1px; } .pr-d i { position:absolute; right:4px; bottom:4px; width:6px; height:6px; border-radius:50%; background:var(--gold); }
 .pr-ac { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px; font-size:14px; } .pr-ac > svg { color:var(--accent); } .pr-ac span { flex:1 1 200px; }
 @media (max-width:600px) { .pr-b { width:100%; } .pr-b .pill { flex:1; justify-content:center; padding:0 8px; } .pr-cal { grid-template-columns:repeat(7,1fr); } }
+html:not([data-theme="light"]) .p47-eu span { background:#2a7f50; }
+.p47-mic.espera { background:var(--warn-dim); border-color:var(--warn); color:var(--warn); }
+.p47-vivo span { min-height:46px; min-width:120px; } .p47-vivo.vazio span { background:var(--bg); border:1.5px dashed var(--accent); color:var(--text); } html:not([data-theme="light"]) .p47-vivo.vazio span { background:transparent; }
+.p47-vivo span::after { content:'...'; display:inline-block; width:1.1em; margin-left:2px; overflow:hidden; vertical-align:bottom; text-align:left; white-space:nowrap; animation:p47-pontos 1.2s steps(4,end) infinite; } @keyframes p47-pontos { from { width:0; } to { width:1.1em; } }
+@media (prefers-reduced-motion:reduce) { .p47-vivo span::after { animation:none; } }
