@@ -1,9 +1,16 @@
-**O que é novo na 7.4.1**
+**O que é novo na 7.4.2**
 
-- **Botão Manejo na tela principal**, no computador e no celular. Parou no meio? O botão vira **Continuar** e diz quantos faltam.
+- **O que o animal já tomou aparece na hora**, no Manejo: o remédio, os ml e há quantos dias. O que ele tomou nos últimos 30 dias fica em amarelo.
+- **Pergunta antes de repetir** o mesmo remédio.
+- **Observação:** escreva o que quiser sobre o animal. Fica na ficha dele e aparece na próxima vez.
+- **A 47 no iPhone:** o microfone volta a ouvir da segunda pergunta em diante. Espere ela dizer "Pode falar".
+- **A faixa preta** embaixo do menu do iPhone sumiu.
+
+**O que veio na 7.4.1**
+
+- **Botão Manejo na tela principal**, no computador e no celular.
 - **Remédio só para quem precisa:** pesou, olhou, tocou no remédio, escreveu os ml. Nada vem marcado.
-- **Os mais usados já estão lá:** Fosfosal, Ripercol e Vitamina ADE são botões. **Outro remédio** abre a lista por tipo, ou você escreve o nome.
-- **Os ml com o peso do lado:** depois do primeiro animal, o programa sugere na mesma conta. Você aceita ou troca.
+- **Os mais usados já estão lá**, e o programa sugere os ml pelo peso.
 - **A carência é perguntada uma vez só**, no fim do manejo.
 
 **O que veio na 7.4**
