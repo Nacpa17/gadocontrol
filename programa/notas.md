@@ -1,4 +1,12 @@
-**O que é novo na 7.4.2**
+**O que é novo na 7.5**
+
+- **O comprovante do banco vai direto para o lugar certo.** No Android: Compartilhar, GadoControl. Ele abre e pergunta o que foi: compra, conta, diária, vale ou salário. Lança no Financeiro e guarda o comprovante junto.
+- **No iPhone:** Copiar no banco e Colar no GadoControl.
+- **Lê o PDF sozinho:** valor, dia e quem recebeu. E adivinha qual era a conta.
+- **Tela Comprovantes:** por mês, com busca, e a lista dos gastos que estão sem.
+- **Só o dono vê.** Nada vai para o celular do peão.
+
+**O que veio na 7.4.2**
 
 - **O que o animal já tomou aparece na hora**, no Manejo: o remédio, os ml e há quantos dias. O que ele tomou nos últimos 30 dias fica em amarelo.
 - **Pergunta antes de repetir** o mesmo remédio.
