@@ -1,4 +1,10 @@
-**O que é novo na 7.5**
+**O que é novo na 7.5.1**
+
+- **As crias de cada vaca, desde a primeira.** Primeira, segunda, terceira, com o número do brinco e a data, mesmo as que você já vendeu. Ponha uma atrás da outra em Crias em sequência, ou na ficha da vaca, em Família.
+- **O termo de uso ficou curto.** O detalhe está em Ler mais.
+- **O programa foi conferido de ponta a ponta**, no computador, no celular e com os aparelhos juntos. Entre os acertos: dois toques no Salvar não gravam dobrado, o voltar do telefone anda um passo, a mesma coisa lançada em dois aparelhos sem internet fica uma só, e a 47 entende quem escreve com pressa.
+
+**O que veio na 7.5**
 
 - **O comprovante do banco vai direto para o lugar certo.** No Android: Compartilhar, GadoControl. Ele abre e pergunta o que foi: compra, conta, diária, vale ou salário. Lança no Financeiro e guarda o comprovante junto.
 - **No iPhone:** Copiar no banco e Colar no GadoControl.
